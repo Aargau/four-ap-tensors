@@ -9,7 +9,7 @@ Let $M_p(n)$ count the largest induced matching in the four-partite hypergraph o
 Fix a prime $p\ge5$. A matching consists of ordered rows $(x_{i,0},x_{i,1},x_{i,2},x_{i,3})$ of four-term arithmetic progressions in $G=\mathbb F_p^n$. Each column is injective in $i$. Whenever $(x_{i_0,0},x_{i_1,1},x_{i_2,2},x_{i_3,3})$ is a progression, one has $i_0=i_1=i_2=i_3$. Constant rows are allowed. Write $M_p(n)$ for the maximum number of rows. Products and the bound $1\le M_p(n)\le p^n$ give $L_p=\lim_n M_p(n)^{1/n}=\sup_n M_p(n)^{1/n}$. For $k\ge3$, put
 
 ```math
-\Gamma_{p,k}=\min_{0<t\le1}(1+t+\cdots+t^{p-1})t^{-(p-1)/k}.
+\Gamma_{p,k}=\min_{0\lt t\le1}(1+t+\cdots+t^{p-1})t^{-(p-1)/k}.
 ```
 
 Mimura and Tokushige call this a multicolored $T$-free set for the two-equation system $x_0-2x_1+x_2=x_1-2x_2+x_3=0$. For three colors, Blasiak et al. proved the upper bound $3\Gamma_{p,3}^n$. Kleinberg, Sawin and Speyer, with the optimal-marginal result of Pebody, attained the matching lower rate. Their construction isolates triples by type classes and progression-free hashes. A retained triple has a unique fourth completion, but different triples can have the same completion. Our first result gives a sufficient entropy condition to remove these repetitions. [Mimura–Tokushige, Definition 4.2](https://arxiv.org/pdf/1909.10509#page=13) · [Blasiak et al.](https://arxiv.org/abs/1605.06702) · [Kleinberg–Sawin–Speyer](https://arxiv.org/abs/1607.00047) · [Pebody](https://arxiv.org/abs/1608.05740)
