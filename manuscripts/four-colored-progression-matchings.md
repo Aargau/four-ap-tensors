@@ -1,8 +1,16 @@
 # Four-colored arithmetic progression matchings over finite fields
 
+**Justin Bronder** · Independent researcher
+
+Working draft v1.0 · December 4, 2026 · [bronder@corabo.com](mailto:bronder@corabo.com)
+
+Justin Bronder directed the investigation. AI models developed the arguments, wrote the verification programs, and reviewed the draft. Human specialist review is pending.
+
+[Download the typeset PDF](four-colored-progression-matchings.pdf?raw=true)
+
 ## Abstract
 
-Let $M_p(n)$ count the largest induced matching in the four-partite hypergraph of four-term arithmetic progressions in $\mathbb F_p^n$. We prove that its exponential growth rate is at least the sharp three-colored sum-free rate $\Gamma_{p,3}$ at $p=5$ and $p=7$. In these constructions the first three columns already contain only the designated triples, so the bounds are sharp under that additional requirement. We control repeated fourth vertices by hashing the two endpoints of each candidate triple and estimating the entropy of its fourth coordinate. A second construction using quadratic norms gives the lower rate $\sqrt{p\Gamma_{p,4}}$ at every prime $p\ge5$. Its rate is smaller at five and seven. Each construction also yields a lower bound for the minimum partition rank over faithful weightings of the progression relation, over every coefficient field.
+Let $M_p(n)$ count the largest induced matching in the four-partite hypergraph of four-term arithmetic progressions in $\mathbb F_p^n$. We prove that its exponential growth rate is at least the sharp three-colored sum-free rate $\Gamma_{p,3}$ at $p=5$ and $p=7$. In these constructions the first three columns already contain only the designated triples, so the bounds are sharp under that additional requirement. The unrestricted four-color optimum remains open. We control repeated fourth vertices by hashing the two endpoints of each candidate triple and estimating the entropy of its fourth coordinate. A second construction using quadratic norms gives the lower rate $\sqrt{p\Gamma_{p,4}}$ at every prime $p\ge5$. Its rate is smaller at five and seven. Each construction also yields a lower bound for the minimum partition rank over faithful weightings of the progression relation, over every coefficient field.
 
 ## 1. The matching problem and the fourth completion
 
@@ -12,7 +20,7 @@ Fix a prime $p\ge5$. A matching consists of ordered rows $(x_{i,0},x_{i,1},x_{i,
 \Gamma_{p,k}=\min_{0\lt t\le1}(1+t+\cdots+t^{p-1})t^{-(p-1)/k}.
 ```
 
-Mimura and Tokushige call this a multicolored $T$-free set for the two-equation system $x_0-2x_1+x_2=x_1-2x_2+x_3=0$. For three colors, Blasiak et al. proved the upper bound $3\Gamma_{p,3}^n$. Kleinberg, Sawin and Speyer, with the optimal-marginal result of Pebody, attained the matching lower rate. Their construction isolates triples by type classes and progression-free hashes. A retained triple has a unique fourth completion, but different triples can have the same completion. Our first result gives a sufficient entropy condition to remove these repetitions. [Mimura–Tokushige, Definition 4.2](https://arxiv.org/pdf/1909.10509#page=13) · [Blasiak et al.](https://arxiv.org/abs/1605.06702) · [Kleinberg–Sawin–Speyer](https://arxiv.org/abs/1607.00047) · [Pebody](https://arxiv.org/abs/1608.05740)
+Mimura and Tokushige call this a multicolored $T$-free set for the two-equation system $x_0-2x_1+x_2=x_1-2x_2+x_3=0$. For three colors, Blasiak et al. proved the upper bound $3\Gamma_{p,3}^n$. Kleinberg, Sawin and Speyer, with the optimal-marginal result proved independently by Pebody and Norin, attained the matching lower rate. Their construction isolates triples by type classes and progression-free hashes. A retained triple has a unique fourth completion, but different triples can have the same completion. Our first result gives a sufficient entropy condition to remove these repetitions. [Mimura–Tokushige, Definition 4.2](https://arxiv.org/pdf/1909.10509#page=13) · [Blasiak et al.](https://arxiv.org/abs/1605.06702) · [Kleinberg–Sawin–Speyer](https://arxiv.org/abs/1607.00047) · [Pebody](https://arxiv.org/abs/1608.05740) · [Norin, Theorem 2](https://doi.org/10.1017/fms.2019.47)
 
 **Theorem 1 (fourth completions).** On the set $S_p$ of nonnegative integer triples with sum $p-1$, let $P$ be a rational law whose three marginals equal $\nu$. Suppose it maximizes joint entropy among all laws on $S_p$ with those marginals. Let $\eta$ be the image of $P$ under $D=(3(c+1)-a)/2\bmod p$. Then $`L_p\ge 2^{\min\{H(\nu),H(\eta)\}}`$. In particular, the construction preserves the full first-three rate whenever $H(\eta)\ge H(\nu)$. The resulting matchings have only the designated AP triples in their first three columns. Entropies are in bits.
 
@@ -264,3 +272,16 @@ python scripts/check_four_ap_norm.py
 ~~~
 
 For the general realization of the extremizing three-color marginal see Norin and Lovász–Sauermann. Here the fourth marginal must also satisfy an entropy inequality. For comparison, Führer–Taranchuk's one-set construction gives base $5^{5/6}$ at five, by using constant rows. Extension-field norms along affine lines also occur in that construction. [Norin, Theorem 2](https://doi.org/10.1017/fms.2019.47) · [Lovász–Sauermann, Theorems 1.3–1.4](https://arxiv.org/pdf/1804.08837#page=2) · [Führer–Taranchuk, Corollary 6.1](https://arxiv.org/pdf/2403.18611#page=14)
+
+## References
+
+1. Jonah Blasiak, Thomas Church, Henry Cohn, Joshua A. Grochow, Eric Naslund, William F. Sawin, and Chris Umans. *On cap sets and the group-theoretic approach to matrix multiplication*. [arXiv:1605.06702v4](https://arxiv.org/abs/1605.06702v4), January 14, 2017.
+2. Jakob Führer and Vladislav Taranchuk. *Large line-free sets and their applications*. [arXiv:2403.18611v2](https://arxiv.org/abs/2403.18611v2), February 10, 2026.
+3. Sankeerth Rao Karingula and Shachar Lovett. *Limitations of the slice rank method in additive combinatorics*. [arXiv:2609.27044v1](https://arxiv.org/abs/2609.27044v1), September 22, 2026.
+4. Robert Kleinberg, Will Sawin, and David E. Speyer. *The Growth Rate of Tri-Colored Sum-Free Sets*. [arXiv:1607.00047v3](https://arxiv.org/abs/1607.00047v3), July 6, 2018.
+5. László Miklós Lovász and Lisa Sauermann. *A lower bound for the $k$-multicolored sum-free problem in $\mathbb{Z}_m^n$*. [arXiv:1804.08837v2](https://arxiv.org/abs/1804.08837v2), November 21, 2018.
+6. Masato Mimura and Norihide Tokushige. *Avoiding a shape, and the slice rank method for a system of equations*. [arXiv:1909.10509v1](https://arxiv.org/abs/1909.10509v1), September 23, 2019.
+7. Eric Naslund. *The Partition Rank of a Tensor and $k$-Right Corners in $\mathbb{F}_{q}^{n}$*. [arXiv:1701.04475v3](https://arxiv.org/abs/1701.04475v3), September 19, 2019.
+8. Sergey Norin. *A distribution on triples with maximum entropy marginal*. *Forum of Mathematics, Sigma* **7** (2019), e46, December 9, 2019. [doi:10.1017/fms.2019.47](https://doi.org/10.1017/fms.2019.47).
+9. OpenAI. *Euclidean geometry in the asymptotic spectrum of tensors*. OpenAI Math Release, November 24, 2026. [Release manuscript](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md).
+10. Luke Pebody. *Proof of a Conjecture of Kleinberg-Sawin-Speyer*. [arXiv:1608.05740v3](https://arxiv.org/abs/1608.05740v3), July 5, 2018.

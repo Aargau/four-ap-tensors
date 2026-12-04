@@ -1,12 +1,20 @@
 # Asymptotic subrank of tensors supported on four linear forms
 
+**Justin Bronder** · Independent researcher
+
+Working draft v1.0 · December 4, 2026 · [bronder@corabo.com](mailto:bronder@corabo.com)
+
+Justin Bronder directed the investigation. AI models developed the arguments, wrote the verification programs, and reviewed the draft. Human specialist review is pending.
+
+[Download the typeset PDF](asymptotic-subrank-of-four-linear-forms.pdf?raw=true)
+
 ## Abstract
 
-Let four pairwise independent linear forms on $\mathbb F_p^2$ label the legs of a tensor, with unit coefficient at every point of their joint image. Over every coefficient field of characteristic $p$ its asymptotic subrank is $p$ for all sufficiently large primes, uniformly in the forms. For the four arithmetic-progression forms the same result holds at every prime from 5 through 101 by exact finite certificates. In these regimes the standard progression indicator on $\mathbb F_p^m$ has partition rank $p^{m-o(m)}$. A Vandermonde basis change exposes a tight slice of minimal total degree. We estimate the missing coefficients on that slice, construct an exactly uniform-marginal law on the remaining support, and apply the higher-order Coppersmith–Winograd bound.
+Let four pairwise independent linear forms on $\mathbb F_p^2$ label the legs of a tensor, with unit coefficient at every point of their joint image. Over every coefficient field of characteristic $p$ its asymptotic subrank is $p$ for all sufficiently large primes, uniformly in the forms. The proof gives no explicit prime threshold. For the four arithmetic-progression forms the same result holds at every prime from 5 through 101 by exact finite certificates. In these regimes the standard progression indicator on $\mathbb F_p^m$ has partition rank $p^{m-o(m)}$. A Vandermonde basis change exposes a tight slice of minimal total degree. We estimate the missing coefficients on that slice, construct an exactly uniform-marginal law on the remaining support, and apply the higher-order Coppersmith–Winograd bound.
 
 ## The theorem and its context
 
-**Theorem.** There is an absolute $p_0$ such that for every prime $p\ge p_0$, every field $K$ of characteristic $p$, and every four linear forms $L_1,\ldots,L_4$ on $\mathbb F_p^2$ with any two linearly independent, the tensor
+**Theorem 1.** There is an absolute $p_0$ such that for every prime $p\ge p_0$, every field $K$ of characteristic $p$, and every four linear forms $L_1,\ldots,L_4$ on $\mathbb F_p^2$ with any two linearly independent, the tensor
 
 ```math
  T_L=\sum_{a,d\in\mathbb F_p} e_{L_1(a,d)}\otimes e_{L_2(a,d)}
@@ -18,7 +26,7 @@ has asymptotic subrank $\widetilde Q_K(T_L)=p$. For $L_j(a,d)=a+(j-1)d$, the sam
 
 Here $Q_K(T)$ is the largest $s$ for which independent linear maps on the four legs send $T$ to $\sum_{i=1}^s e_i^{\otimes4}$, and $\widetilde Q_K(T)=\lim_{m\to\infty}Q_K(T^{\otimes m})^{1/m}$, with the limit given by supermultiplicativity. The prime and coefficient field are fixed in that limit. Our analytic estimates use $p\to\infty$ to exhibit a usable support at each sufficiently large prime. The proof gives no numerical cutoff, and the finite computation concerns only the AP forms.
 
-**Corollary (partition rank of the indicator).** In every case covered by the theorem,
+**Corollary 1 (partition rank of the indicator).** In every case covered by the theorem,
 
 ```math
   \lim_{m\to\infty}\mathrm{prank}_K(T_L^{\otimes m})^{1/m}=p.
@@ -157,3 +165,13 @@ The [standalone checker](../scripts/check_prime_range.py) uses Python 3 and SymP
 ~~~console
 python scripts/check_prime_range.py
 ~~~
+
+## References
+
+1. Srinivasan Arunachalam, Péter Vrana, and Jeroen Zuiddam. *The asymptotic induced matching number of hypergraphs: balanced binary strings*. [arXiv:1905.03148v1](https://arxiv.org/abs/1905.03148v1), May 8, 2019.
+2. Matthias Christandl, Omar Fawzi, Hoang Ta, and Jeroen Zuiddam. *Larger Corner-Free Sets from Combinatorial Degenerations*. [arXiv:2111.08262v1](https://arxiv.org/abs/2111.08262v1), November 16, 2021.
+3. Matthias Christandl, Péter Vrana, and Jeroen Zuiddam. *Asymptotic tensor rank of graph tensors: beyond matrix multiplication*. [arXiv:1609.07476v2](https://arxiv.org/abs/1609.07476v2), September 10, 2019.
+4. Sankeerth Rao Karingula and Shachar Lovett. *Limitations of the slice rank method in additive combinatorics*. [arXiv:2609.27044v1](https://arxiv.org/abs/2609.27044v1), September 22, 2026.
+5. Eric Naslund. *The Partition Rank of a Tensor and $k$-Right Corners in $\mathbb{F}_{q}^{n}$*. [arXiv:1701.04475v3](https://arxiv.org/abs/1701.04475v3), September 19, 2019.
+6. OpenAI. *Euclidean geometry in the asymptotic spectrum of tensors*. OpenAI Math Release, November 24, 2026. [Release manuscript](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md).
+7. Zahra Raissi, Christian Gogolin, Arnau Riera, and Antonio Acín. *Constructing optimal quantum error correcting codes from absolute maximally entangled states*. [arXiv:1701.03359v2](https://arxiv.org/abs/1701.03359v2), April 28, 2017.
