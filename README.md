@@ -2,6 +2,8 @@
 
 Two research drafts prepared by Justin Bronder for specialist review. Bronder directed the investigation. AI models developed the arguments, wrote verification programs and reviewed the drafts. The manuscripts have received cross-model review and await human specialist review.
 
+December 2026 · [Contact Justin Bronder](https://bronder.dev)
+
 ## Manuscripts
 
 - [Asymptotic subrank of tensors supported on four linear forms](manuscripts/asymptotic-subrank-of-four-linear-forms.md). The unit-coefficient tensor has full asymptotic subrank in matching characteristic for all sufficiently large primes, uniformly over four pairwise independent forms. For the four progression forms, exact certificates also cover every prime from 5 through 101. Section 4 applies the tight-hypergraph theorem and lifts its induced matching to the full tensor. Section 6 gives the finite certificate.
