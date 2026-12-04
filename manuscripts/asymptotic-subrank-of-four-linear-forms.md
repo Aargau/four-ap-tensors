@@ -172,6 +172,6 @@ python scripts/check_prime_range.py
 2. Matthias Christandl, Omar Fawzi, Hoang Ta, and Jeroen Zuiddam. *Larger Corner-Free Sets from Combinatorial Degenerations*. [arXiv:2111.08262v1](https://arxiv.org/abs/2111.08262v1), November 16, 2021.
 3. Matthias Christandl, Péter Vrana, and Jeroen Zuiddam. *Asymptotic tensor rank of graph tensors: beyond matrix multiplication*. [arXiv:1609.07476v2](https://arxiv.org/abs/1609.07476v2), September 10, 2019.
 4. Sankeerth Rao Karingula and Shachar Lovett. *Limitations of the slice rank method in additive combinatorics*. [arXiv:2609.27044v1](https://arxiv.org/abs/2609.27044v1), September 22, 2026.
-5. Eric Naslund. *The Partition Rank of a Tensor and $k$-Right Corners in $\mathbb{F}_{q}^{n}$*. [arXiv:1701.04475v3](https://arxiv.org/abs/1701.04475v3), September 19, 2019.
+5. Eric Naslund. *The Partition Rank of a Tensor and* $`k`$-*Right Corners in* $`\mathbb{F}_{q}^{n}`$. [arXiv:1701.04475v3](https://arxiv.org/abs/1701.04475v3), September 19, 2019.
 6. OpenAI. *Euclidean geometry in the asymptotic spectrum of tensors*. OpenAI Math Release, November 24, 2026. [Release manuscript](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md).
 7. Zahra Raissi, Christian Gogolin, Arnau Riera, and Antonio Acín. *Constructing optimal quantum error correcting codes from absolute maximally entangled states*. [arXiv:1701.03359v2](https://arxiv.org/abs/1701.03359v2), April 28, 2017.

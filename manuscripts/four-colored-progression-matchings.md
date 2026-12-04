@@ -279,9 +279,9 @@ For the general realization of the extremizing three-color marginal see Norin an
 2. Jakob Führer and Vladislav Taranchuk. *Large line-free sets and their applications*. [arXiv:2403.18611v2](https://arxiv.org/abs/2403.18611v2), February 10, 2026.
 3. Sankeerth Rao Karingula and Shachar Lovett. *Limitations of the slice rank method in additive combinatorics*. [arXiv:2609.27044v1](https://arxiv.org/abs/2609.27044v1), September 22, 2026.
 4. Robert Kleinberg, Will Sawin, and David E. Speyer. *The Growth Rate of Tri-Colored Sum-Free Sets*. [arXiv:1607.00047v3](https://arxiv.org/abs/1607.00047v3), July 6, 2018.
-5. László Miklós Lovász and Lisa Sauermann. *A lower bound for the $k$-multicolored sum-free problem in $\mathbb{Z}_m^n$*. [arXiv:1804.08837v2](https://arxiv.org/abs/1804.08837v2), November 21, 2018.
+5. László Miklós Lovász and Lisa Sauermann. *A lower bound for the* $`k`$-*multicolored sum-free problem in* $`\mathbb{Z}_m^n`$. [arXiv:1804.08837v2](https://arxiv.org/abs/1804.08837v2), November 21, 2018.
 6. Masato Mimura and Norihide Tokushige. *Avoiding a shape, and the slice rank method for a system of equations*. [arXiv:1909.10509v1](https://arxiv.org/abs/1909.10509v1), September 23, 2019.
-7. Eric Naslund. *The Partition Rank of a Tensor and $k$-Right Corners in $\mathbb{F}_{q}^{n}$*. [arXiv:1701.04475v3](https://arxiv.org/abs/1701.04475v3), September 19, 2019.
+7. Eric Naslund. *The Partition Rank of a Tensor and* $`k`$-*Right Corners in* $`\mathbb{F}_{q}^{n}`$. [arXiv:1701.04475v3](https://arxiv.org/abs/1701.04475v3), September 19, 2019.
 8. Sergey Norin. *A distribution on triples with maximum entropy marginal*. *Forum of Mathematics, Sigma* **7** (2019), e46, December 9, 2019. [doi:10.1017/fms.2019.47](https://doi.org/10.1017/fms.2019.47).
 9. OpenAI. *Euclidean geometry in the asymptotic spectrum of tensors*. OpenAI Math Release, November 24, 2026. [Release manuscript](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md).
 10. Luke Pebody. *Proof of a Conjecture of Kleinberg-Sawin-Speyer*. [arXiv:1608.05740v3](https://arxiv.org/abs/1608.05740v3), July 5, 2018.
