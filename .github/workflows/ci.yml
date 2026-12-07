@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifiers:
+    name: Python standard-library verifiers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Run verifiers/run_all.py
+        run: python3 verifiers/run_all.py
+
+  lean:
+    name: Lean 4 build and Verify.lean axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ELAN_VERSION: v4.4.0
+      ELAN_SHA256: 0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install pinned elan and Lean toolchain
+        run: |
+          set -eu
+          export ELAN_HOME="$RUNNER_TEMP/elan"
+          echo "ELAN_HOME=$ELAN_HOME" >> "$GITHUB_ENV"
+          url="https://github.com/leanprover/elan/releases/download/$ELAN_VERSION/elan-x86_64-unknown-linux-gnu.tar.gz"
+          tmp=$(mktemp -d)
+          curl -sSfL --retry 4 --retry-delay 10 --proto '=https' -o "$tmp/elan.tar.gz" "$url"
+          got=$(sha256sum "$tmp/elan.tar.gz" | cut -d' ' -f1)
+          [ "$got" = "$ELAN_SHA256" ] || { echo "elan sha256 mismatch: $got"; exit 1; }
+          tar -xzf "$tmp/elan.tar.gz" -C "$tmp" elan-init
+          "$tmp/elan-init" -y --no-modify-path --default-toolchain none
+          toolchain=$(tr -d '\r\n' < lean/lean-toolchain)
+          "$ELAN_HOME/bin/elan" toolchain install "$toolchain"
+          cd lean
+          lake_bin=$("$ELAN_HOME/bin/elan" which lake)
+          [ -x "$lake_bin" ] || { echo "lake binary not executable: $lake_bin"; exit 1; }
+          tc=$(dirname "$lake_bin")
+          [ -x "$tc/lake" ] && [ -x "$tc/lean" ]
+          echo "$tc" >> "$GITHUB_PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          rm -rf "$tmp"
+
+      - name: Fetch Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+
+      - name: Build FourAP and Verify
+        working-directory: lean
+        run: lake build
+
+      - name: Elaborate Verify.lean from source
+        working-directory: lean
+        run: lake env lean Verify.lean
