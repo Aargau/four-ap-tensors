@@ -2,19 +2,28 @@
 
 **Justin Bronder** · Independent researcher
 
-Working draft v1.0 · December 4, 2026 · [bronder@corabo.com](mailto:bronder@corabo.com)
+Working draft v1.2 · December 6, 2026 · [bronder@corabo.com](mailto:bronder@corabo.com)
 
-Justin Bronder directed the investigation. AI models developed the arguments, wrote the verification programs, and reviewed the draft. Human specialist review is pending.
+Justin Bronder directed the investigation. AI models developed the arguments, wrote the verification programs, formalized the $p=5$ case in Lean 4, and reviewed the draft (details in §7). Human specialist review is pending.
 
 [Download the typeset PDF](asymptotic-subrank-of-four-linear-forms.pdf?raw=true)
 
 ## Abstract
 
-Let four pairwise independent linear forms on $\mathbb F_p^2$ label the legs of a tensor, with unit coefficient at every point of their joint image. Over every coefficient field of characteristic $p$ its asymptotic subrank is $p$ for all sufficiently large primes, uniformly in the forms. The proof gives no explicit prime threshold. For the four arithmetic-progression forms the same result holds at every prime from 5 through 101 by exact finite certificates. In these regimes the standard progression indicator on $\mathbb F_p^m$ has partition rank $p^{m-o(m)}$. A Vandermonde basis change exposes a tight slice of minimal total degree. We estimate the missing coefficients on that slice, construct an exactly uniform-marginal law on the remaining support, and apply the higher-order Coppersmith–Winograd bound.
+For every prime $p\ge5$, the unit-coefficient tensor on the four-term arithmetic progressions in $\mathbb F_p$ has asymptotic subrank $p$ over every field of characteristic $p$. Its indicator on $\mathbb F_p^m$ consequently has partition rank $p^{m-o(m)}$. For four arbitrary pairwise independent linear forms on $\mathbb F_p^2$, the same conclusions hold at every prime $p\ge42{,}500$. A Vandermonde change exposes a tight minimal-degree slice. A discrete spectral gap gives an explicit uniform-marginal repair bound on that slice. For progression forms, estimates on gaps between zero coefficients and on the entropy of swap collisions bridge the analytic and exact finite ranges.
+
+| Headline Result | Scope | Verification Status |
+| :--- | :--- | :--- |
+| $\widetilde Q_K(T_{4\text{-AP}})=5$ ($\mathrm{char}\,K=5$) | Prime $p=5$, unit 4-AP tensor (Thm 1) | `lean-compiled` (unconditional; `AVZTheorem3General` & `AVZTheorem3PhiFive` formalized in Lean 4, `0 sorry`, standard axioms; [`lean/FourAP/SubrankFive/`](../lean/FourAP/SubrankFive/)) |
+| $\mathrm{prank}_K(T_{4\text{-AP}}^{\otimes m})=5^{m-o(m)}$ ($\mathrm{char}\,K=5$) | Prime $p=5$, unit 4-AP indicator (Cor 1) | `model-audited` paper deduction from the $p=5$ Lean subrank theorem via Naslund Lemma 11 (*not in Lean*) |
+| $\widetilde Q_K(T_{4\text{-AP}})=p$ and $\mathrm{prank}_K(T_{4\text{-AP}}^{\otimes m})=p^{m-o(m)}$ ($\mathrm{char}\,K=p$) | Every prime $p\ge7$, unit 4-AP tensor (Thm 1, Cor 1) | `model-audited` proof; `verifier-audited` finite ($5\le p\le2003$) and swap-entropy ($p\ge2000$) certificates ([`verifiers/subrank/`](../verifiers/subrank/); *not in Lean*) |
+| $\widetilde Q_K(T_L)=p$ and $\mathrm{prank}_K(T_L^{\otimes m})=p^{m-o(m)}$ ($\mathrm{char}\,K=p$) | Every prime $p\ge42{,}500$, arbitrary 4 pairwise independent forms on $\mathbb F_p^2$ (Thm 1, Cor 1) | `model-audited` proof; `verifier-audited` collision and 6-digit Gibbs bounds ([`verifiers/subrank/`](../verifiers/subrank/); *not in Lean*) |
+
+*Note: Only the $p=5$ progression case (`FourAP.four_ap_asymp_subrank_five`) is formalized in Lean 4; the single-copy Lean modules (`C01`, `C02`, `C04b`) in [`lean/FourAP/`](../lean/FourAP/) do not machine-check the $p\ge7$ or $p\ge42{,}500$ claims above.*
 
 ## The theorem and its context
 
-**Theorem 1.** There is an absolute $p_0$ such that for every prime $p\ge p_0$, every field $K$ of characteristic $p$, and every four linear forms $L_1,\ldots,L_4$ on $\mathbb F_p^2$ with any two linearly independent, the tensor
+**Theorem 1.** For every prime $p\ge42{,}500$, every field $K$ of characteristic $p$, and every four linear forms $L_1,\ldots,L_4$ on $\mathbb F_p^2$ with any two linearly independent, the tensor
 
 ```math
  T_L=\sum_{a,d\in\mathbb F_p} e_{L_1(a,d)}\otimes e_{L_2(a,d)}
@@ -22,9 +31,9 @@ Let four pairwise independent linear forms on $\mathbb F_p^2$ label the legs of 
  \quad\text{in } (K^p)^{\otimes4}
 ```
 
-has asymptotic subrank $\widetilde Q_K(T_L)=p$. For $L_j(a,d)=a+(j-1)d$, the same equality holds for each prime $5\le p\le101$.
+has asymptotic subrank $\widetilde Q_K(T_L)=p$. For $L_j(a,d)=a+(j-1)d$, the same equality holds for every prime $p\ge5$.
 
-Here $Q_K(T)$ is the largest $s$ for which independent linear maps on the four legs send $T$ to $\sum_{i=1}^s e_i^{\otimes4}$, and $\widetilde Q_K(T)=\lim_{m\to\infty}Q_K(T^{\otimes m})^{1/m}$, with the limit given by supermultiplicativity. The prime and coefficient field are fixed in that limit. Our analytic estimates use $p\to\infty$ to exhibit a usable support at each sufficiently large prime. The proof gives no numerical cutoff, and the finite computation concerns only the AP forms.
+Here $Q_K(T)$ is the largest $s$ for which independent linear maps on the four legs send $T$ to $\sum_{i=1}^s e_i^{\otimes4}$, and $\widetilde Q_K(T)=\lim_{m\to\infty}Q_K(T^{\otimes m})^{1/m}$, with the limit given by supermultiplicativity. The prime and coefficient field are fixed in that limit. The AP proof uses exact finite certificates for $5\le p\le2003$ and a uniform entropy estimate for $p\ge2000$. The cutoff $42{,}500$ applies to all choices of four pairwise independent forms. [AP entropy estimate](progression-swap-entropy.md) · [Uniform cutoff](uniform-subrank-cutoff.md)
 
 **Corollary 1 (partition rank of the indicator).** In every case covered by the theorem,
 
@@ -32,7 +41,7 @@ Here $Q_K(T)$ is the largest $s$ for which independent linear maps on the four l
   \lim_{m\to\infty}\mathrm{prank}_K(T_L^{\otimes m})^{1/m}=p.
 ```
 
-Indeed a tensor of subrank $s$ restricts linearly to a diagonal tensor of partition rank $s$. Applying linear maps on the legs preserves the partition in each product term, so partition rank is monotone under this restriction. Consequently $Q_K(T_L^{\otimes m})\le\mathrm{prank}_K(T_L^{\otimes m})\le p^m$, the last inequality by expansion in the first leg. Taking roots proves the claim. For progression forms the power is exactly the standard 0/1 indicator on $\mathbb F_p^m$. Minimizing partition rank over all nonzero weights on the same support is a separate question. The proof leaves unclassified any AP prime above 101 that falls below the unspecified analytic cutoff. [Naslund, Lemma 11](https://arxiv.org/pdf/1701.04475#page=6) · [Karingula–Lovett, §1.3](https://arxiv.org/html/2609.27044v1#S1.SS3)
+Indeed a tensor of subrank $s$ restricts linearly to a diagonal tensor of partition rank $s$. Applying linear maps on the legs preserves the partition in each product term, so partition rank is monotone under this restriction. Consequently $Q_K(T_L^{\otimes m})\le\mathrm{prank}_K(T_L^{\otimes m})\le p^m$, the last inequality by expansion in the first leg. Taking roots proves the claim. For progression forms the power is exactly the standard 0/1 indicator on $\mathbb F_p^m$. Minimizing partition rank over all nonzero weights on the same support is a separate question. [Naslund, Lemma 11](https://arxiv.org/pdf/1701.04475#page=6) · [Karingula–Lovett, §1.3](https://arxiv.org/html/2609.27044v1#S1.SS3)
 
 The joint image of the four forms is a linear code of dimension two in which any two coordinates determine the codeword. A uniform codeword has pairwise independent coordinates. For real single-coordinate labels the variance of their sum equals the sum of their variances. A constant sum therefore forces each label to be constant. Thus the original support does not admit injective integer labels of constant sum. The higher-order Coppersmith–Winograd theorem instead enters after a basis change available over $K$. The induced matching it produces gives subrank for the unweighted tensor under linear maps. A coordinatewise matching among the original APs, or a bound for the minimum over faithful weightings, requires other arguments. [Christandl–Vrana–Zuiddam, Theorem 1.2.4](https://arxiv.org/abs/1609.07476) · [Arunachalam–Vrana–Zuiddam, Theorem 1.3](https://arxiv.org/html/1905.03148) · [Karingula–Lovett, §1.3](https://arxiv.org/html/2609.27044v1#S1.SS3)
 
@@ -110,19 +119,90 @@ Let $A$ be the incidence matrix with $4p$ rows, $|S|$ columns, and a one for eac
 $D_p(t)=p^{-2}\sum_{z=0}^{n}(p-|t+z-n|)$.
 The cross-block matrix entries are $(p-|t+z-n|)/p^2$. Thus $D_p(t)\to D(u_t)$ uniformly. The limiting operator $\mathcal G$ on four continuous functions has diagonal $D$ and off-diagonal integral kernel $1-|u+v|$.
 
-The null space $K_p$ of $G$ consists exactly of $f_j(t)=b_j+\lambda u_t$, with common $\lambda$ and $\sum b_j=0$. Indeed $\sum f_j(t_j)=0$ at every point of $S$. Compare two points with entries $(t+1,z)$ and $(t,z+1)$ in any two chosen legs. For any $0\le t,z<n$, the remaining two entries can be chosen with sum $2n-1-t-z$. Hence every forward difference is equal. The affine form and its constant constraint follow. The continuum null space on continuous vectors is the corresponding affine space $K$. The squared slice identity $\langle f,\mathcal G f\rangle=\int(\sum f_j(u_j))^2$ first gives the slice equation pointwise by continuity. On translating the coordinates to $[0,1]$, compare $(x+h,y)$ with $(x,y+h)$, for $0<h\le1,\ x,y\in[0,1-h]$. The remaining coordinates can always sum to $2-h-x-y$. All increments of the same length agree, and continuity gives the common affine slope.
+The null space $K_p$ of $G$ consists exactly of $f_j(t)=b_j+\lambda u_t$, with common $\lambda$ and $\sum b_j=0$. Indeed $\sum f_j(t_j)=0$ at every point of $S$. Compare two points with entries $(t+1,z)$ and $(t,z+1)$ in any two chosen legs. For any $0\le t,z<n$, the remaining two entries can be chosen with sum $2n-1-t-z$. Hence every forward difference is equal. The affine form and its constant constraint follow.
 
-There are $M<\infty$ and $p_1$ such that $`\|f\|_\infty\le M\|Gf\|_\infty`$ on $K_p^\perp$ for $p\ge p_1$. Otherwise choose increasing $p$ and sup-unit $f_p\perp K_p$ with $Gf_p\to0$ in sup norm. The off-diagonal part of $Gf_p$ has bounded, equi-Lipschitz piecewise linear interpolants, since each kernel entry changes by at most $1/p^2$ per grid step. Each component of $f_p$ is uniformly approximated by minus that off-diagonal contribution divided by $D_p$, and $D_p$ tends uniformly to a continuous strictly positive function. By compactness a subsequence of the interpolants of $f_p$ converges uniformly to a sup-unit $f$. Riemann sums give $\mathcal Gf=0$ and $f\perp K$. This contradiction proves the uniform estimate.
+Write $\|f\|_2^2=p^{-1}\sum_{j,t}f_j(t)^2$. We first give bounds valid on the full slice at every odd prime. We then quantify the cost of removing its zero coefficients. For the latter estimates set $P_0=5{,}000{,}000$ and $B=224$.
 
-Lemma 1 gives $`\|G'-G\|_{\infty\to\infty}=O(p^{-1/3})`$, since each missing point containing a given leg-digit deletes at most four units from the corresponding row of $AA^\mathsf T$. Both matrices annihilate $K_p$ and preserve its orthogonal complement. The previous lower bound therefore gives invertibility of $G'$ on $K_p^\perp$ for all sufficiently large $p$, with inverse norm at most $2M$.
+**A discrete spectral gap.** Fold the scalar grid by $x=|u|$, let $\nu$ denote the resulting probability, and write $\alpha=n/p$. The off-diagonal block integrates $1-\alpha|u+v|$ against the original uniform empirical law. On even functions it becomes the kernel $B_e(x,y)=1-\alpha\max(x,y)$ against $\nu$, and on odd functions it becomes $-B_o(x,y)=-\alpha\min(x,y)$. Both unsigned kernels are positive semidefinite. They are positive multiples of kernels of the form $\min(a(x),a(y))=\int_0^\infty {\bf1}_{s\le a(x)}{\bf1}_{s\le a(y)}\,ds$ on nonnegative inputs.
 
-Let $g_p$ sample $g$ on each grid. The vector $\mathbf1-G'g_p$ tends uniformly to zero by the kernel formula, uniform Riemann sums, and the perturbation estimate. It belongs to $K_p^\perp$ since $\mathbf1\perp K_p$. Solve $G'\delta=\mathbf1-G'g_p$ there. Then $`\|\delta\|_\infty=o(1)`$. The weights
+Decompose the leg index into the common component and its pointwise sum-zero complement. The even common and odd sum-zero blocks of $G$ are $D_p+3B_e$ and $D_p+B_o$, each bounded below by $d_0=(p+1)/(2p)$. The even sum-zero block $D_p-B_e$ has the constant ground state since $D_p(x)=\int B_e(x,y)\,d\nu(y)$. Orthogonality to the constant null vectors makes each of its scalar leg components mean zero. Its quadratic form is $\frac12\iint B_e(x,y)(f(x)-f(y))^2\,d\nu(x)d\nu(y)$. Since $B_e\ge d_0$, it too has gap at least $d_0$ on this complement.
+
+The common odd block $D_p-3B_o$ has ground state $x$ because the original common leg potential $u$ sums to zero on $S$. An odd function vanishes at the atom $x=0$. For $f\perp x$, its quadratic form is
+$$
+ \frac12\iint 3 B_o(x,y)xy
+ \left(\frac{f(x)}x-\frac{f(y)}y\right)^2\,d\nu(x)d\nu(y)
+ \ \ge\ 6\alpha\,\mathbb E_\nu[x^2]\,\|f\|_{L^2(\nu)}^2
+ = d_0\|f\|_{L^2(\nu)}^2 .
+$$
+The quotient can be set to zero at $0$. The inequality uses $\min(x,y)\ge2xy$ on $[0,1/2]$, expansion of the squared difference, and $\int xf=0$. Here $\mathbb E_\nu x^2=(p+1)/(12(p-1))$. These four blocks prove $G|_{K_p^\perp}\ge d_0 I$.
+
+The same gap gives an explicit inverse estimate in the sup norm. Write $b=Gf$ for $f\perp K_p$ and $k_t(z)=1-|t+z-n|/p$. With $\mathbb E_p$ denoting the uniform digit average, expanding the square gives
 
 $$
- P_p=p^{-3}A'^\mathsf T(g_p+\delta)
+ \mathbb E_p k_t^2=D_p(t)-(1-p^{-2})/6,\qquad
+ 3\mathbb E_p k_t^2\le 4D_p(t)^2 .
 $$
 
-are positive for large $p$ and have marginals $A'P_p=p^{-1}\mathbf1$ exactly. If $c=\sum_{\Phi} P_p(x)^2$, the Gram identity gives $p^3c=p^{-1}\sum_{j,t}(g_p+\delta)_{j,t}\to4\int_I g=C$. The uniform bounds on the removed points make this convergence uniform in the choice of forms.
+For the inequality, $4D^2-3D+(1-p^{-2})/2$ is increasing for $D\ge d_0$, and equals $(p+1)/(2p^2)$ at $d_0$. Cauchy–Schwarz in the three off-diagonal terms of row $(j,t)$ gives $D_p(t)|f_j(t)|\le\|b\|_\infty+2D_p(t)\|f\|_2$. The spectral gap gives $\|f\|_2\le d_0^{-1}\|b\|_2\le2d_0^{-1}\|b\|_\infty$. In particular, for every odd prime,
+
+$$
+ \boxed{\ \|(G|_{K_p^\perp})^{-1}\|_{\infty\to\infty}
+         \le 5/d_0=\frac{10p}{p+1}<10.\ }
+$$
+
+**Counting missing entries.** For fixed leg and digit $c$, let $\epsilon_c$ be its number of missing entries divided by $p^2$. In the proof of Lemma 1, a gap $t$ between consecutive zeros has $t\ge2$. There are at most $p(t-1)$ such gaps of length $t$ across all rows with fixed $c$, by the polynomial root count at each possible starting index. Their lengths sum to at most $\sum_e(h-l)=p^2D_p(c)-p$, since a row has $h-l+1$ entries. Count at most one extra zero per row and use $1\le t/B+(1-t/B)_+$ on every gap. This gives
+$$
+ \epsilon_c\le\frac1p+\frac{D_p(c)-1/p}{B}
+            +\frac{(B-1)(B-2)}{6p}.
+$$
+Indeed, $\sum_{t=2}^{B-1}(1-t/B)(t-1)=(B-1)(B-2)/6$. Direct summation gives $D_p(u)=D(u)+[(2p-1)u^2+1/4]/p^2$, with maximum $3/4+1/(4p^2)$ and minimum $(p+1)/(2p)$. Thus every $\epsilon_c$ is bounded by
+$$
+ \epsilon=P_0^{-1}+3/(4B)+(B-1)(B-2)/(6P_0)<0.004999.
+$$
+
+The deletion matrix $G-G'$ is positive semidefinite and its maximum sum of absolute row entries is at most $4\epsilon$. Symmetry gives the same bound on its spectral norm. The matrix $G'$ therefore has gap at least $\lambda=1/2-4\epsilon>0.48$ on $K_p^\perp$, and its diagonal entries are at least $1/2-\epsilon$.
+
+**Sampling the continuum potential.** Its power series in $u^2$ has nonnegative coefficients, so $g$ is even and convex. Differentiating $g(u)=F(2u)/(D(u)d)$ at the right endpoint gives $g'(1/2)=4$. Consequently $g$ is 4-Lipschitz. Direct rational bounds from the series give
+$$
+ \min g>0.2405,\qquad \max g<0.823,\qquad C<1.5700,\qquad
+ \mathbb E_p[g^2]<0.18 .
+$$
+Here $\mathbb E_p$ denotes the empirical grid mean. For reproducibility, keep $c_0,\ldots,c_{16}$ from the recurrence in §2. The tails in $F(1)$ and $F'(1)$ are bounded by $c_{16}/2$ and $(16+3/2)c_{16}$. Use the lower bound for $F(1)$ and the upper bound for $F'(1)$ in $8F'(1)/(3(F(1)+F'(1)))$. Bound $\int g^2$ by the right-endpoint sum on 512 equal intervals of $[0,1/2]$, with doubling by evenness. The empirical expectation differs by at most $8\max g\,W$, where $W=(2p-1)/(6p(p-1))$. This $W$ is the mean absolute displacement when uniform $[0,1]$ points in $[j/p,(j+1)/p]$ are sent to $j/(p-1)$.
+
+Write $g_p$ for the same function sampled on all four legs. For fixed $u$, replacing $h(u,v)=1-|u+v|$ by $h_p=1-\alpha|u+v|$ changes its empirical integral against $g$ by at most $\max g/(2p)$, because $\mathbb E_p|u+v|\le1/2$ by convexity in $u$ and symmetry of $v$. The Lipschitz constant of $hg$ in $v$ is at most $4+\max g$. The diagonal sampling error is at most $\max g/(2p)$ by the exact $D_p$ formula. Hence
+$$
+ \|\mathbf1-Gg_p\|_\infty
+ \le 2\max g/p+3(4+\max g)W<7/p,\qquad
+ \langle\mathbf1,g_p\rangle_p\le C+16W<C+6/p .
+$$
+Each removed point contributes at most $4\max g$ times its normalized row count. Thus $r=\mathbf1-G'g_p$ satisfies $\|r\|_\infty\le r_*:=7/P_0+4\epsilon\max g$. Both $g_p$ and $r$ lie in $K_p^\perp$, by evenness and leg symmetry for $g_p$, and the fact that $G'$ kills $K_p$ for $r$. Let $\delta=(G'|_{K_p^\perp})^{-1}r$. Then $\|\delta\|_2\le2r_*/\lambda$.
+
+For one leg-digit row, the cross-block functional on the other three legs has norm at most
+$$
+ k_*=\sqrt{3(7/12+5/(12p^2))}<1.324 .
+$$
+Indeed, its entries are bounded by those of the complete-slice off-diagonal block. The empirical squared row norm for a single other leg is $p^{-1}\sum_z(1-|t+z-n|/p)^2$. The window of length $p$ of a symmetric unimodal sequence is largest when centered; summation there gives $7/12+5/(12p^2)$. The individual row equations consequently give
+$$
+ \|\delta\|_\infty\le
+ \frac{(1+2k_*/\lambda)r_*}{1/2-\epsilon}<0.217<\min g.
+$$
+The law $P=p^{-3}A'^{\mathsf T}(g_p+\delta)$ is therefore strictly positive and has all four marginals exactly uniform.
+
+**Collision and rank-one tests.** Put $c=\sum P^2$. Completing the square gives
+$$
+ p^3c=2\langle\mathbf1,g_p\rangle_p-\langle g_p,G'g_p\rangle_p
+   +\langle r,(G'|_{K_p^\perp})^{-1}r\rangle_p.
+$$
+The deleted quadratic energy is $p^{-3}\sum_{z\in S\setminus\Phi}(\sum_i g_p(z_i))^2\le16\epsilon\,\mathbb E_p[g^2]$, by Cauchy-Schwarz at each point followed by the missing row bound for each of the four legs. On the full support, $2\langle\mathbf1,g_p\rangle_p-\langle g_p,Gg_p\rangle_p\le C+(6+28\max g)/p<C+30/p$. Combining the bounds,
+$$
+ p^3c\le C+30/P_0+16\epsilon\mathbb E_p[g^2]+4r_*^2/\lambda
+ <1.586659.
+$$
+For $L=(p+1)/2$ and $R_0=(p^4+p^2)/2$, the two rank-one expressions are respectively $(p^3c)(1+p^{-1})^2/4<0.397$ and $(p^3c)^3(1+p^{-2})^2/4<0.9986$. The rank-two and degree-lift arguments in §4 now apply. The [exact tail checker](../verifiers/subrank/tail.py) checks all numerical enclosures with rational arithmetic at $P_0$, using bounds monotone in $1/p$.
+
+For the limiting statement, choose $B=\lfloor p^{1/3}\rfloor$ in the missing-entry estimate. Then $\epsilon\to0$, $\|r\|_\infty\to0$ and the row equations give $\|\delta\|_\infty\to0$, uniformly over the forms. The exact identity $p^3c=\langle\mathbf1,g_p+\delta\rangle_p$ gives $p^3c\to C$.
+
+**Uniform marginals at every admissible prime.** Feasibility itself holds for every choice of four pairwise independent forms and every prime at which they exist. Flatten the original tensor across $12\mid34$. Each pair of coordinates parametrizes the code bijectively, so the $p^2$ by $p^2$ flattening is a permutation matrix. The four Vandermonde changes preserve invertibility. Order transformed rows by their digit sum $s$, and columns by $2n$ minus their digit sum. Entries above the block diagonal vanish by §1. Each diagonal block is square of size $p-|s-n|$ and hence is invertible. A nonzero determinant term selects a matching in the true support in each block. Uniform mass $1/p^2$ on each of the selected tuples gives independent uniform digits on legs 1 and 2, and also on legs 3 and 4. This proves exact feasibility. The §4 swap test additionally needs a quantitative entropy bound.
 
 ## 4. Induced matchings and linear subrank
 
@@ -140,7 +220,9 @@ $$
  pL^2c\le1,\qquad pR_0^2c^3\le1.
 $$
 
-The limits of the two left-hand sides are $C/4$ and $C^3/4$, both strictly below one. For comparison in Shannon units, $3\log_2p-h\le\log_2(p^3c)$. Thus the limiting deficit is bounded above in the limsup sense by $\log_2(16552/10491)<2/3$. The certified separation from $2/3$ exceeds $0.0088$ bits. The marginal repair costs $o(1)$ in this bound, since its exact Gram identity gives $p^3c\to C$ uniformly. This establishes existence of a cutoff without assigning it a numerical value. For each collision rank the entropy penalty in the theorem is at most $h-\log_2 p$. The lower bound for the induced matching rate on $\Phi$ is therefore $p$, which also bounds the rate above by any one vertex class.
+The limits of the two left-hand sides are $C/4$ and $C^3/4$, both strictly below one. For comparison in Shannon units, $3\log_2p-h\le\log_2(p^3c)$. Thus the limiting deficit is bounded above in the limsup sense by $\log_2(16552/10491)<2/3$. The certified separation from $2/3$ exceeds $0.0088$ bits. The marginal repair costs $o(1)$ in this bound, since its exact Gram identity gives $p^3c\to C$ uniformly. Section 3 bounds both tests explicitly for every $p\ge5{,}000{,}000$. For each collision rank the entropy penalty in the theorem is at most $h-\log_2 p$. The lower bound for the induced matching rate on $\Phi$ is therefore $p$, which also bounds the rate above by any one vertex class.
+
+For arbitrary four directions, the [uniform-cutoff argument](uniform-subrank-cutoff.md) sharpens the swap bound using its six uniform digit marginals and proves $2H(Q)\le3h-\log_2 p$ for $p\ge42{,}500$. For the progression forms the [AP swap proof](progression-swap-entropy.md) establishes this inequality for every rank-one direction at primes $p\ge2000$. It uses the missing coefficients in both the entropy lower bound and the collision upper bound. The numerical margin for ordinary swaps is greater than $0.01210$ nats in $h-(2H(Q)+\ln p)/3$ when all entropies are measured in nats. Section 6 supplies the overlapping finite range.
 
 To lift a matching on $\Phi^{\times m}$, group its matched edges by their four total leg degrees across the $m$ copies. Keep the largest class, losing a factor of at most $(mn+1)^4$. Every mixed word formed using its four vertex sets has total degree $2mn$. If its coefficient in the full transformed tensor is nonzero, each copy must have degree at least $2n$, and hence exactly $2n$. Such a word lies in $\Phi^{\times m}$ and so is a matched edge. Coordinate deletions followed by nonzero diagonal scalings thus give a unit tensor in matching characteristic. Taking $m$-th roots proves the claimed lower bound; a one-leg flattening gives the upper bound $p$.
 
@@ -158,13 +240,43 @@ The following algorithm is deterministic. It constructs the actual support by th
 
 For example, at $p=5$ the actual support has size 79, $R=281$, and the integer potential $(94,61,30,14,0)$ gives common marginal sum 2496. Dividing the point weights by $5\cdot2496$ gives $c=199/15600$. Both $5\cdot281^2c^3$ and $5\cdot 9c$ are strictly below one. The same comparisons succeed at all 24 primes from 5 through 101. A numerical value printed by the checker is a display of a checked rational inequality.
 
+**Residual certificates on the finite interval.** The §3 gap also certifies a trial potential without an exact linear solve. Given a prime, enumerate all missing AP coefficients in the admissible band of §1. Rescaling $z$ gives the coefficients of $(1+3z/4)^c(1+z)^e$ in $\mathbb F_p$. Starting at $e=0$ and multiplying by $1+z$ gives a Pascal update for all $k<p$. Terms of larger degree cannot affect later coefficients below $p$. The verifier places each residue in a separate integer lane. A guard bit above $2p$ allows a conditional subtraction of $p$ in each lane after the update. Only zero lanes inside the admissible band count as deletions.
+
+Let $\epsilon$ be the largest observed deleted row count divided by $p^2$, $\lambda=d_0-4\epsilon$, and $v$ any rational trial. Compute $r=\mathbf1-G'v$ exactly. If $\lambda>0$, write $\delta=(G'|_{K_p^\perp})^{-1}r$. The row-square identity in §3 also bounds a deleted cross-block row, since its entries only decrease. Thus
+$$
+ |\delta_j(t)|\le \frac{1+4D_p(t)/\lambda}{D_p(t)-\epsilon}\,\|r\|_\infty
+ \le \frac{1+4d_0/\lambda}{d_0-\epsilon}\,\|r\|_\infty .
+$$
+The last quotient decreases with $D_p(t)$. A strict lower bound $\min v-\|\delta\|_\infty>0$ certifies a positive law. Completing the square gives the upper bound
+$$
+ p^3c\le\langle v,\mathbf1+r\rangle_p+\|r\|_2^2/\lambda .
+$$
+The finite verifier first tests both §4 inequalities with $R_0$. When necessary it computes $R$ from the actual holes. It rounds the continuum sample to propose $v$ and can refine it in rational arithmetic. All acceptance tests use integers or exact fractions after the proposal. They passed for all 302 primes $5\le p\le 2003$.
+
 ### Reproduction
 
-The [standalone checker](../scripts/check_prime_range.py) uses Python 3 and SymPy. From the repository root, run the following command. Without arguments it covers all 24 primes from 5 to 101. To check just one, append its value.
+From the repository root, run the standard-library verifiers with assertions enabled (and optionally the standalone Lean 4 build for the unconditional $p = 5$ proof):
 
 ~~~console
-python scripts/check_prime_range.py
+python verifiers/subrank/tail.py
+python verifiers/subrank/moderate.py
+python verifiers/subrank/mixture.py
+python verifiers/subrank/ap_swap_excess.py
+python verifiers/subrank/finite.py 5 2003 --jobs 4
+lake -d lean build FourAP Verify
 ~~~
+
+The [original exact-solve checker for primes through 101](../scripts/check_prime_range.py) is also preserved in `scripts/`.
+
+## 7. AI Contributions and Workflow
+
+To provide a transparent account of how this work was developed, we document the roles of the human author and the AI systems used across mathematical development, Lean 4 formalization, certificate verification, auditing, and writing:
+
+- **Human direction and responsibility (Justin Bronder):** Formulated the research direction and problem framing, established the verification and epistemic-reporting standards (requiring exact rational / outward-rounded interval certificates, standalone Lean 4 kernel verification for $p = 5$ without `sorry` or `native_decide`, and strict separation between Lean-compiled and paper/verifier-audited ranges), orchestrated the multi-model workflow, reviewed the manuscripts, and takes sole responsibility for all claims and any remaining errors.
+- **Mathematical development, verifiers, and Lean 4 formalization (OpenAI Astra 6.2 / `gpt-6.2-astra` via ChatGPT/Codex, Anthropic Claude Mythos 5.2 via `Claude Code`, and Google Gemini Carbon via Antigravity):** Developed the Vandermonde minimal-degree slice analysis, discrete spectral gap, swap-entropy and 6-digit Gibbs cutoffs, pure-stdlib Python finite and interval verifiers (`verifiers/subrank/`), and the standalone Lean 4 formalization of `AVZTheorem3General` ($\forall k \ge 2$) and the unconditional $p = 5$ headline theorem `FourAP.four_ap_asymp_subrank_five` (`lean/FourAP/SubrankFive/`).
+- **Independent blind adversarial auditing:** Isolated read-only blind audits across **OpenAI Astra 6.2 (`gpt-6.2-astra`)** and **Anthropic Claude Mythos 5.2** verified definition preservation, proof soundness, kernel replay, and status-table consistency for the Lean 4 formalization and Python certificates.
+
+**Verification methodology.** At $p = 5$, $\widetilde{Q}_K(T_{4\text{-AP}}) = 5$ is unconditionally machine-checked by the Lean 4 kernel (`v4.36.0`, Mathlib `fc4f59e5`, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]`). For $p \ge 7$ (AP forms) and $p \ge 42{,}500$ (general four forms), quantitative bounds rest on dependency-free Python 3.9+ exact rational and outward-rounded interval verifiers (`verifiers/subrank/`). AI review passes serve as an error-finding mechanism and are not a substitute for formal kernel verification or human specialist peer review (which remains pending).
 
 ## References
 
